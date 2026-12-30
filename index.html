@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BASARAN İNC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #09090b;
+            --bg-elevated: #111116;
+            --surface: rgba(24, 24, 32, 0.78);
+            --surface-hover: rgba(34, 34, 48, 0.92);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(139, 92, 246, 0.45);
+            --text-primary: #f4f4f6;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #06b6d4;
+            --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 999px;
+        }
+
+        /* 1. SPLASH / GİRİŞ EKRANI */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 44px 20px 30px;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.24), transparent 45%),
+                radial-gradient(circle at 86% 84%, rgba(6, 182, 212, 0.18), transparent 48%),
+                var(--bg-base);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+
+        #splashScreen.slide-up {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-top {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .brand-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.32);
+            color: #c4b5fd;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .brand-chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            box-shadow: 0 0 10px var(--accent-secondary);
+        }
+
+        .brand-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 7vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(120deg, #ffffff 15%, #c4b5fd 55%, #67e8f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .splash-subtitle {
+            margin-top: 10px;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            max-width: 320px;
+            line-height: 1.55;
+        }
+
+        .splash-nav {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .splash-pill {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .splash-pill:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-1px);
+        }
+
+        .splash-pill:active {
+            transform: scale(0.99);
+        }
+
+        .pill-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill-icon-wrap {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+        }
+
+        .pill-icon-wrap svg {
+            width: 18px;
+            height: 18px;
+            stroke: #c4b5fd;
+        }
+
+        .pill-arrow {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            transition: transform 0.2s ease, stroke 0.2s ease;
+        }
+
+        .splash-pill:hover .pill-arrow {
+            stroke: #67e8f9;
+            transform: translateX(3px);
+        }
+
+        .bottom-drawer-handle {
+            width: 100%;
+            max-width: 460px;
+            padding: 14px 18px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(6, 182, 212, 0.14));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .drawer-bar {
+            width: 40px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            margin-bottom: 2px;
+        }
+
+        .bottom-drawer-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bottom-drawer-arrow {
+            width: 18px;
+            height: 18px;
+            stroke: #67e8f9;
+            animation: floatUp 1.9s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        /* 2. MAĞAZA EKRANI */
+        #storeScreen {
+            position: fixed;
+            inset: 0;
+            overflow-y: auto;
+            padding: 18px 16px 64px;
+            background:
+                radial-gradient(circle at 50% -8%, rgba(124, 58, 237, 0.2), transparent 48%),
+                radial-gradient(circle at 92% 45%, rgba(6, 182, 212, 0.11), transparent 42%),
+                var(--bg-base);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding-top: 2px;
+            padding-bottom: 6px;
+            background: linear-gradient(to bottom, var(--bg-base) 72%, transparent);
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+        }
+
+        .search-container svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .side-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .side-btn:hover {
+            border-color: var(--border-accent);
+        }
+
+        .side-btn:active {
+            transform: scale(0.94);
+        }
+
+        .side-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #c4b5fd;
+            transform: rotate(180deg);
+        }
+
+        /* ÖNE ÇIKANLAR */
+        .featured-scroll-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .featured-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .featured-card {
+            min-width: 285px;
+            max-width: 330px;
+            flex: 1;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-xl);
+            background:
+                linear-gradient(140deg, rgba(124, 58, 237, 0.22), rgba(6, 182, 212, 0.08)),
+                var(--surface);
+            border: 1px solid rgba(139, 92, 246, 0.34);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(6, 182, 212, 0.55);
+        }
+
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .featured-badge {
+            width: fit-content;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #67e8f9;
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .featured-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .featured-desc {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .featured-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 9px 14px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* KATEGORİLER */
+        .categories-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-chip {
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-chip:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .cat-chip.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 2px 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .app-count {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        /* UYGULAMA LİSTESİ */
+        .apps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modern-app-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .modern-app-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-1px);
+        }
+
+        .app-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .app-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            object-fit: cover;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .app-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .app-name {
+            font-size: 0.96rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .tag-free {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #67e8f9;
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.28);
+        }
+
+        .download-pill {
+            padding: 8px 15px;
+            border-radius: 12px;
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #ddd6fe;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .no-result {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            padding: 32px 16px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .retry-btn {
+            margin-top: 12px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(4, 4, 7, 0.78);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 460px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 22px;
+            border-radius: var(--radius-xl);
+            background: var(--bg-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+            transform: translateY(16px) scale(0.97);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .policy-body p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .policy-body h4 {
+            font-size: 0.9rem;
+            color: #c4b5fd;
+            margin: 14px 0 6px;
+        }
+
+        .detail-hero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .detail-hero img {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--bg-base);
+        }
+
+        .detail-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .screenshots-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .screenshots-row img {
+            height: 184px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            cursor: zoom-in;
+            flex-shrink: 0;
+        }
+
+        .action-buttons-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 13px 12px;
+            border-radius: 14px;
+            border: none;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-apk {
+            background: var(--accent-gradient);
+            color: #ffffff;
+        }
+
+        .btn-play {
+            background: var(--surface);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            color: #67e8f9;
+        }
+
+        /* LIGHTBOX */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(4, 4, 7, 0.94);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 92vw;
+            max-height: 84vh;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            object-fit: contain;
+        }
+
+        /* TOAST */
+        .toast-notification {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            z-index: 4000;
+            max-width: 90%;
+            padding: 12px 20px;
+            border-radius: 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-accent);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            transform: translateX(-50%) translateY(70px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. EKRAN: ANA MENÜ -->
+    <section id="splashScreen" aria-label="Giriş Ekranı">
+        <div class="splash-top">
+            <div class="brand-chip">
+                <span class="brand-chip-dot"></span>
+                BASARAN İNC
+            </div>
+            <h1 class="brand-title">BASARAN İNC</h1>
+            <p class="splash-subtitle">Sade, hızlı ve doğrulanmış Android uygulamaları tek noktada.</p>
+        </div>
+
+        <div class="splash-nav">
+            <button class="splash-pill" type="button" onclick="openPolicyModal('security')">
+                <span class="pill-left">
+                    <span class="pill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    Güvenliğiniz İçin
+                </span>
+                <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button class="splash-pill" type="button" onclick="openPolicyModal('privacy')">
+                <span class="pill-left">
+                    <span class="pill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </span>
+                    Gizlilik Politikamız
+                </span>
+                <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button class="splash-pill" type="button" onclick="openPolicyModal('about')">
+                <span class="pill-left">
+                    <span class="pill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </span>
+                    Hakkımızda &amp; Gelir Politikası
+                </span>
+                <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+
+        <div id="bottomDrawerHandle" class="bottom-drawer-handle" role="button" tabindex="0" onclick="openStore()">
+            <span class="drawer-bar"></span>
+            <div class="bottom-drawer-text">Uygulamalar için yukarı kaydırın</div>
+            <svg class="bottom-drawer-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+    </section>
+
+    <!-- 2. EKRAN: MAĞAZA -->
+    <main id="storeScreen">
+        <div class="container">
+            <div class="sticky-header">
+                <div class="search-row">
+                    <div class="search-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Uygulama veya kategori ara...">
+                    </div>
+                    <button id="backToHomeBtn" class="side-btn" type="button" title="Ana menüye dön" onclick="backToSplash()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="featuredContainer" class="featured-scroll-container"></div>
+            <div id="categoriesContainer" class="categories-scroll"></div>
+
+            <div class="section-header">
+                <span class="section-title">Uygulamalar</span>
+                <span id="appCount" class="app-count">0 Uygulama</span>
+            </div>
+
+            <div id="appsList" class="apps-list"></div>
+        </div>
+    </main>
+
+    <!-- DETAY / POLİTİKA MODALI -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div id="modalTitle" class="modal-title"></div>
+                <button class="modal-close" type="button" onclick="closeModalDirect()" aria-label="Kapat">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightboxOverlay" class="lightbox-overlay" onclick="closeLightbox()">
+        <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Kapat">&times;</button>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Ekran Görüntüsü" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    <script>
+        let allApps = [];
+        let activeCategory = 'Tümü';
+        let toastTimer = null;
+
+        const POLICIES = {
+            security: {
+                title: 'Güvenliğiniz İçin',
+                html: `
+                    <div class="policy-body">
+                        <p>BASARAN İNC üzerinde listelenen tüm Android uygulamaları yayınlanmadan önce temel güvenlik, izin ve kararlılık kontrollerinden geçirilir.</p>
+                        <h4>Gereksiz İzin Yok</h4>
+                        <p>Uygulamalarımız yalnızca temel işlevleri için gereken minimum izinleri ister; rehber, konum veya özel dosyalarınıza izinsiz erişim talep etmez.</p>
+                        <h4>Doğrulanmış Kaynaklar</h4>
+                        <p>Paylaşılan APK ve Google Play Store bağlantıları doğrudan BASARAN İNC tarafından yayınlanan resmi sürümlere aittir.</p>
+                    </div>
+                `
+            },
+            privacy: {
+                title: 'Gizlilik Politikamız',
+                html: `
+                    <div class="policy-body">
+                        <p>Kullanıcı gizliliği temel önceliğimizdir. Uygulamalarımız ve web mağazamız sizden zorunlu üyelik, ad-soyad veya telefon numarası talep etmez.</p>
+                        <h4>Cihaz İçi Depolama</h4>
+                        <p>Kişisel ayarlarınız, portföy veya takip kayıtlarınız harici sunuculara aktarılmadan yalnızca kendi cihazınızda saklanır.</p>
+                        <h4>Üçüncü Taraf Hizmetler</h4>
+                        <p>Google Play üzerinden sunulan sürümlerde açık finans veri API'leri, Google Play Faturalandırma ve isteğe bağlı AdMob reklam servisleri kullanılabilir.</p>
+                    </div>
+                `
+            },
+            about: {
+                title: 'Hakkımızda & Gelir Politikası',
+                html: `
+                    <div class="policy-body">
+                        <p><strong>BASARAN İNC</strong> olarak günlük hayatı kolaylaştıran, sade, hızlı ve modern Android uygulamaları geliştiriyoruz.</p>
+                        <h4>Şeffaf Gelir Modeli</h4>
+                        <p>Temel özellikler ücretsiz sunulur; geliştirme ve bakım giderleri için ödüllü reklam veya isteğe bağlı Google Play abonelik paketleri bulunabilir.</p>
+                        <p><strong>İletişim:</strong> bxasaran09@gmail.com</p>
+                    </div>
+                `
+            }
+        };
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function openStore() {
+            document.getElementById('splashScreen').classList.add('slide-up');
+        }
+
+        function backToSplash() {
+            document.getElementById('splashScreen').classList.remove('slide-up');
+        }
+
+        (function setupSwipe() {
+            const splash = document.getElementById('splashScreen');
+            let startY = 0;
+            splash.addEventListener('touchstart', e => {
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            splash.addEventListener('touchend', e => {
+                const endY = e.changedTouches[0].clientY;
+                if (startY - endY > 45) openStore();
+            }, { passive: true });
+        })();
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function isEmptyLink(val) {
+            if (!val) return true;
+            const s = String(val).trim().toLowerCase();
+            return s === '' || s === 'null' || s === 'undefined' || s === '#';
+        }
+
+        function resolveLinks(app) {
+            const rawDownload = app.downloadUrl || '';
+            const rawApk = app.apkUrl;
+            const rawPlay = app.playStoreUrl;
+
+            const apkLink = !isEmptyLink(rawApk)
+                ? rawApk
+                : (!isEmptyLink(rawDownload) && !String(rawDownload).includes('play.google.com') ? rawDownload : null);
+
+            const playLink = !isEmptyLink(rawPlay)
+                ? rawPlay
+                : (!isEmptyLink(rawDownload) && String(rawDownload).includes('play.google.com') ? rawDownload : null);
+
+            return { apkLink, playLink };
+        }
+
+        function handleApkDownload(url) {
+            if (isEmptyLink(url)) {
+                showToast('Uygulama APK dosyası sunmuyor.');
+                return;
+            }
+            window.location.href = url;
+        }
+
+        function handlePlayStore(url) {
+            if (isEmptyLink(url)) {
+                showToast("Uygulama Play Store'da yayında değil.");
+                return;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openPolicyModal(key) {
+            const p = POLICIES[key];
+            if (!p) return;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalBody').innerHTML = p.html;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function openAppModal(index) {
+            const app = allApps[index];
+            if (!app) return;
+
+            const { apkLink, playLink } = resolveLinks(app);
+            const screenshots = (app.screenshots || []).filter(s => !isEmptyLink(s) && !String(s).endsWith('/null'));
+
+            const shotsHtml = screenshots.length
+                ? `<div class="screenshots-row">${screenshots.map(src => `<img src="${escapeHtml(src)}" alt="${escapeHtml(app.name)}" onclick="openLightbox('${escapeHtml(src)}')" onerror="this.remove()">`).join('')}</div>`
+                : '';
+
+            const metaParts = [app.category, app.version, app.size].filter(Boolean).map(escapeHtml).join(' • ');
+
+            document.getElementById('modalTitle').textContent = app.name || 'Uygulama';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-hero">
+                    <img src="${escapeHtml(app.iconUrl || '')}" alt="${escapeHtml(app.name)}" onerror="this.style.display='none'">
+                    <div class="app-meta">
+                        <span class="tag-free">Ücretsiz</span>
+                        <span>${metaParts}</span>
+                    </div>
+                </div>
+                <p class="detail-desc">${escapeHtml(app.description || '')}</p>
+                ${shotsHtml}
+                <div class="action-buttons-row">
+                    <button class="action-btn btn-apk" type="button" onclick='handleApkDownload(${JSON.stringify(apkLink)})'>APK İndir</button>
+                    <button class="action-btn btn-play" type="button" onclick='handlePlayStore(${JSON.stringify(playLink)})'>Play Store &rsaquo;</button>
+                </div>
+            `;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'modalOverlay') closeModalDirect();
+        }
+
+        function closeModalDirect() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxOverlay').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxOverlay').classList.remove('active');
+            document.getElementById('lightboxImg').src = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeModalDirect();
+            }
+        });
+
+        function renderStore() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            const featured = allApps.filter(a => a.featured);
+            document.getElementById('featuredContainer').innerHTML = featured.map(app => {
+                const idx = allApps.indexOf(app);
+                return `
+                    <div class="featured-card" onclick="openAppModal(${idx})">
+                        <div class="featured-content">
+                            <span class="featured-badge">Öne Çıkan</span>
+                            <div class="featured-title">${escapeHtml(app.name)}</div>
+                            <div class="featured-desc">${escapeHtml(app.description || '')}</div>
+                        </div>
+                        <button class="featured-btn" type="button">İncele</button>
+                    </div>
+                `;
+            }).join('');
+
+            const cats = ['Tümü', ...new Set(allApps.map(a => a.category).filter(Boolean))];
+            document.getElementById('categoriesContainer').innerHTML = cats.map(c => `
+                <button class="cat-chip ${c === activeCategory ? 'active' : ''}" type="button" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>
+            `).join('');
+
+            const filtered = allApps.filter(app => {
+                const matchCat = activeCategory === 'Tümü' || app.category === activeCategory;
+                const matchQuery = !query
+                    || (app.name || '').toLowerCase().includes(query)
+                    || (app.description || '').toLowerCase().includes(query)
+                    || (app.category || '').toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById('appCount').textContent = `${filtered.length} Uygulama`;
+            document.getElementById('appsList').innerHTML = filtered.length
+                ? filtered.map(app => {
+                    const idx = allApps.indexOf(app);
+                    return `
+                        <div class="modern-app-card" onclick="openAppModal(${idx})">
+                            <div class="app-left">
+                                <img class="app-icon" src="${escapeHtml(app.iconUrl || '')}" alt="${escapeHtml(app.name)}" onerror="this.style.opacity='0.35'">
+                                <div class="app-info">
+                                    <div class="app-name">${escapeHtml(app.name)}</div>
+                                    <div class="app-meta">
+                                        <span class="tag-free">Ücretsiz</span>
+                                        <span>${escapeHtml(app.category || '')}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="download-pill">İncele</div>
+                        </div>
+                    `;
+                }).join('')
+                : `<div class="no-result">Aramanızla eşleşen uygulama bulunamadı.</div>`;
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderStore();
+        }
+
+        function loadApps() {
+            fetch('./apps.json', { cache: 'no-store' })
+                .then(r => {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(data => {
+                    const list = Array.isArray(data) ? data : [];
+                    allApps = list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
+                    renderStore();
+                })
+                .catch(() => {
+                    document.getElementById('appsList').innerHTML = `
+                        <div class="no-result">
+                            Uygulamalar yüklenemedi.
+                            <div><button class="retry-btn" type="button" onclick="loadApps()">Tekrar Dene</button></div>
+                        </div>
+                    `;
+                });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderStore);
+        loadApps();
+    </script>
+</body>
+</html>
